@@ -47,68 +47,10 @@
 
   <nav aria-label="Filter kategori">
     <button type="button" data-filter="semua" aria-pressed="true">Semua</button>
-    <button type="button" data-filter="jurnal" aria-pressed="false">Makalah &amp; Jurnal</button>
-    <button type="button" data-filter="misteri" aria-pressed="false">Misteri</button>
     <button type="button" data-filter="berita" aria-pressed="false">Berita</button>
   </nav>
 
   <main>
-    <section id="jurnal">
-      <h2>Makalah &amp; Jurnal</h2>
-      <p class="lead">Ringkasan bacaan ilmiah: apa pertanyaannya, bagaimana metodenya, dan apa yang sebenarnya bisa disimpulkan.</p>
-      <div class="grid">
-        <article data-kategori="jurnal">
-          <span class="tag jurnal">Jurnal</span>
-          <h3>Cara membaca makalah tanpa tersesat di abstrak</h3>
-          <p>Abstrak itu iklan, bukan isi. Urutan baca yang lebih jujur: pertanyaan penelitian, metode, hasil, lalu batasannya.</p>
-          <details><summary>Baca ringkasan</summary>
-          <p>Periksa siapa atau apa yang diteliti, berapa jumlah sampelnya, dan apakah kesimpulannya sebanding dengan datanya. Judul yang heboh sering menyembunyikan hasil yang kecil. Catat juga tahun terbit dan apakah hasilnya sudah direplikasi peneliti lain.</p></details>
-        </article>
-        <article data-kategori="jurnal">
-          <span class="tag jurnal">Makalah</span>
-          <h3>AI dalam riset: alat bantu, bukan penulis pengganti</h3>
-          <p>Model bahasa bisa merangkum dan mencari pola, tetapi sitasi tetap harus diverifikasi satu per satu ke sumber aslinya.</p>
-          <details><summary>Baca ringkasan</summary>
-          <p>Risiko terbesarnya adalah referensi yang terlihat meyakinkan padahal tidak pernah ada. Perlakukan keluaran AI sebagai draf: cek penulis, judul, jurnal, dan DOI sebelum mengutip apa pun.</p></details>
-        </article>
-        <article data-kategori="jurnal">
-          <span class="tag jurnal">Metode</span>
-          <h3>Korelasi bukan sebab-akibat, ini cara membedakannya</h3>
-          <p>Dua hal yang bergerak bersama belum tentu saling menyebabkan. Ada variabel ketiga yang sering bersembunyi.</p>
-          <details><summary>Baca ringkasan</summary>
-          <p>Uji sebab-akibat butuh urutan waktu yang jelas, mekanisme yang masuk akal, dan idealnya eksperimen atau kontrol yang baik. Tanpa itu, kesimpulan paling aman adalah “berhubungan”, bukan “menyebabkan”.</p></details>
-        </article>
-      </div>
-      <p class="sumber">Cari makalah asli di <a href="https://scholar.google.com">Google Scholar</a>, <a href="https://arxiv.org">arXiv</a>, dan <a href="https://www.crossref.org">Crossref</a>.</p>
-    </section>
-
-    <section id="misteri">
-      <h2>Misteri</h2>
-      <p class="lead">Pertanyaan yang belum selesai dijawab sains dan sejarah, dibahas dengan kepala dingin: mana fakta, mana dugaan.</p>
-      <div class="grid">
-        <article data-kategori="misteri">
-          <span class="tag misteri">Alam Semesta</span>
-          <h3>Materi gelap: mayoritas alam semesta yang tak terlihat</h3>
-          <p>Galaksi berputar seolah ada massa tak kasatmata yang menahannya. Sampai hari ini, partikelnya belum pernah terdeteksi langsung.</p>
-          <details><summary>Baca ringkasan</summary>
-          <p>Buktinya tidak langsung tapi kuat: kecepatan rotasi galaksi, pelensaan gravitasi, dan pola radiasi latar kosmik. Kandidat penjelasannya berkisar dari partikel baru sampai modifikasi teori gravitasi itu sendiri.</p></details>
-        </article>
-        <article data-kategori="misteri">
-          <span class="tag misteri">Lautan</span>
-          <h3>Suara-suara aneh dari dasar samudra</h3>
-          <p>Hidrofon di Pasifik pernah merekam bunyi berfrekuensi sangat rendah yang sumbernya diperdebatkan bertahun-tahun.</p>
-          <details><summary>Baca ringkasan</summary>
-          <p>Sebagian akhirnya terjelaskan sebagai retakan es dan aktivitas geologi, sebagian lain masih menyisakan tanda tanya. Pelajarannya: misteri yang baik menyusut perlahan seiring data baru, bukan selesai oleh satu teori besar.</p></details>
-        </article>
-        <article data-kategori="misteri">
-          <span class="tag misteri">Sejarah</span>
-          <h3>Naskah kuno yang belum bisa dibaca siapa pun</h3>
-          <p>Beberapa manuskrip berabad-abad umurnya ditulis dalam aksara atau bahasa yang kuncinya hilang.</p>
-          <details><summary>Baca ringkasan</summary>
-          <p>Pemindaian digital dan model bahasa kini membantu mencari pola, tetapi tanpa teks pembanding dwibahasa, banyak naskah tetap terkunci. Misteri sejarah sering menunggu satu temuan kecil yang tepat.</p></details>
-        </article>
-      </div>
-    </section>
 
     <section id="berita">
       <h2>Berita</h2>
@@ -124,29 +66,7 @@
           <p>Jadi, Rusia menang dalam nilai total, sedangkan Arab Saudi unggul dalam kekayaan minyak dan nilai per penduduk. Angka-angka ini adalah estimasi yang bergantung pada harga komoditas serta metode penghitungan, bukan nilai pasti.</p>
           <p>Sumber: <a href="https://www.visualcapitalist.com/ranked-top-10-countries-by-value-of-all-their-natural-resources/">Visual Capitalist</a> dan <a href="https://publications.opec.org/asb/chapter/show/154/2827/2830">OPEC Annual Statistical Bulletin</a>.</p></details>
         </article>
-        <article data-kategori="berita">
-          <span class="tag berita">Panduan</span>
-          <h3>Tiga cek sebelum membagikan berita</h3>
-          <p>Sumbernya siapa, tanggalnya kapan, dan apakah judulnya sesuai isi. Tiga pertanyaan ini menyaring sebagian besar hoaks.</p>
-          <details><summary>Baca ringkasan</summary>
-          <p>Foto lama sering dipakai ulang untuk peristiwa baru, dan kutipan sering dipotong dari konteksnya. Bila hanya satu akun yang memberitakan hal besar, tunggu konfirmasi kedua sebelum ikut menyebarkan.</p></details>
-        </article>
-        <article data-kategori="berita">
-          <span class="tag berita">Cuaca &amp; Bencana</span>
-          <h3>Info resmi lebih cepat dari kabar berantai</h3>
-          <p>Untuk cuaca, gempa, dan peringatan dini, rujukan resminya adalah BMKG, bukan pesan berantai.</p>
-          <details><summary>Baca ringkasan</summary>
-          <p>Data BMKG diperbarui berkala dan mencantumkan waktu serta lokasi secara spesifik. Simpan tautannya dan jadikan pembanding setiap ada kabar yang membuat panik.</p></details>
-        </article>
-        <article data-kategori="berita">
-          <span class="tag berita">Sains</span>
-          <h3>Judul “peneliti menemukan” perlu dibaca sampai akhir</h3>
-          <p>Berita sains yang baik menyebut nama jurnal, jumlah sampel, dan batasan temuannya.</p>
-          <details><summary>Baca ringkasan</summary>
-          <p>Temuan pada hewan atau sampel kecil belum tentu berlaku pada manusia. Bagian akhir artikel biasanya memuat kehati-hatian yang tidak masuk judul.</p></details>
-        </article>
       </div>
-      <p class="sumber">Sumber resmi: <a href="https://www.bmkg.go.id">BMKG</a> dan <a href="https://www.antaranews.com">ANTARA News</a>.</p>
     </section>
   </main>
 
