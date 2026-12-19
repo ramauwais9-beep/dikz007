@@ -58,7 +58,7 @@
   </style>
 </head>
 <body>
-  <button type="button" id="tema-toggle">Tema terang</button>
+  <button type="button" id="tema-toggle" aria-label="Ganti tema" style="font-size:1.15rem;line-height:1;padding:.5rem .8rem">☀</button>
   <main style="max-width:760px">
     <p style="margin:1.5rem 0"><a href="index.html" style="color:#38bdf8;font-weight:700;text-decoration:none">&larr; Kembali ke beranda</a></p>
         <article data-kategori="berita">
@@ -86,7 +86,8 @@
       var tombolTema = document.getElementById('tema-toggle');
       function terapkan(tema) {
         document.body.classList.toggle('light', tema === 'terang');
-        tombolTema.textContent = tema === 'terang' ? 'Tema gelap' : 'Tema terang';
+        tombolTema.textContent = tema === 'terang' ? '\u263E' : '\u2600';
+        tombolTema.setAttribute('aria-label', tema === 'terang' ? 'Ganti ke tema gelap' : 'Ganti ke tema terang');
         try { localStorage.setItem('dikz007-tema', tema); } catch (e) {}
       }
       var tersimpan = null;
