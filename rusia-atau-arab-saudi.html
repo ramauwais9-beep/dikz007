@@ -76,6 +76,44 @@
           <p>Kesimpulannya sederhana: Rusia unggul di nilai total, Arab Saudi unggul di minyak dan nilai per penduduk. Angka-angka ini estimasi, ya. Hasilnya bisa berubah mengikuti harga komoditas dan cara menghitungnya.</p>
           <p>Sumber: <a href="https://www.visualcapitalist.com/ranked-top-10-countries-by-value-of-all-their-natural-resources/">Visual Capitalist</a> dan <a href="https://publications.opec.org/asb/chapter/show/154/2827/2830">OPEC Annual Statistical Bulletin</a>.</p>
         </article>
+
+    <section aria-label="Bagikan artikel" style="margin-top:1.5rem;background:#111827;border:1px solid #1f2937;border-radius:14px;padding:1.25rem">
+      <h2 style="font-size:1.05rem;margin-bottom:.75rem">Bagikan artikel ini</h2>
+      <div style="display:flex;flex-wrap:wrap;gap:.5rem">
+        <a id="share-wa" target="_blank" rel="noopener" style="background:#25d366;color:#052e16;font-weight:700;text-decoration:none;padding:.5rem 1rem;border-radius:999px">WhatsApp</a>
+        <a id="share-x" target="_blank" rel="noopener" style="background:#000000;color:#ffffff;font-weight:700;text-decoration:none;padding:.5rem 1rem;border-radius:999px;border:1px solid #334155">X</a>
+        <a id="share-telegram" target="_blank" rel="noopener" style="background:#229ed9;color:#ffffff;font-weight:700;text-decoration:none;padding:.5rem 1rem;border-radius:999px">Telegram</a>
+        <a id="share-fb" target="_blank" rel="noopener" style="background:#1877f2;color:#ffffff;font-weight:700;text-decoration:none;padding:.5rem 1rem;border-radius:999px">Facebook</a>
+        <button type="button" id="share-copy" style="font:inherit;cursor:pointer;background:#1f2937;color:#e5e7eb;font-weight:700;padding:.5rem 1rem;border-radius:999px;border:1px solid #334155">Salin link</button>
+        <button type="button" id="share-native" style="font:inherit;cursor:pointer;background:#38bdf8;color:#082f49;font-weight:700;padding:.5rem 1rem;border-radius:999px;border:1px solid #38bdf8">Bagikan…</button>
+      </div>
+      <p id="share-status" style="color:#94a3b8;font-size:.85rem;margin-top:.6rem"></p>
+    </section>
+  <script>
+    (function () {
+      var url = window.location.href.split('#')[0];
+      var judul = document.title.replace(/ — dikz007$/, '');
+      var teks = judul + ' — ' + url;
+      document.getElementById('share-wa').href = 'https://wa.me/?text=' + encodeURIComponent(teks);
+      document.getElementById('share-x').href = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(judul) + '&url=' + encodeURIComponent(url);
+      document.getElementById('share-telegram').href = 'https://t.me/share/url?url=' + encodeURIComponent(url) + '&text=' + encodeURIComponent(judul);
+      document.getElementById('share-fb').href = 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(url);
+      var status = document.getElementById('share-status');
+      document.getElementById('share-copy').addEventListener('click', function () {
+        function selesai() { status.textContent = 'Link tersalin, siap ditempel di Instagram atau aplikasi lain.'; }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(url).then(selesai, function () { status.textContent = url; });
+        } else { status.textContent = url; }
+      });
+      document.getElementById('share-native').addEventListener('click', function () {
+        if (navigator.share) {
+          navigator.share({ title: judul, text: judul, url: url }).catch(function () {});
+        } else {
+          status.textContent = 'Perangkat ini tidak mendukung menu bagikan bawaan, gunakan tombol di atas atau Salin link.';
+        }
+      });
+    })();
+  </script>
   </main>
   <footer>
     <p>&copy; 2026 dikz007 — Jurnal, Misteri &amp; Berita. Dibaca pelan-pelan, disimpulkan hati-hati.</p>
