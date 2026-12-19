@@ -44,9 +44,21 @@
     .sumber a { color: #38bdf8; }
     footer { text-align: center; padding: 2rem 1rem; color: #64748b; font-size: .9rem; border-top: 1px solid #1f2937; }
     @media (max-width: 600px) { header { padding-top: 2.5rem; } }
+
+    body.light { background: #f8fafc; color: #0f172a; }
+    body.light header { background: radial-gradient(ellipse at top, #e0f2fe, #f8fafc 70%); }
+    body.light header p, body.light .lead { color: #475569; }
+    body.light nav { background: rgba(248,250,252,.92); }
+    body.light nav button { background: #ffffff; color: #0f172a; border-color: #cbd5e1; }
+    body.light article { background: #ffffff; border-color: #e2e8f0; }
+    body.light article p { color: #334155; }
+    body.light footer { color: #64748b; border-top-color: #e2e8f0; }
+    #tema-toggle { position: fixed; top: .75rem; right: .75rem; z-index: 10; font: inherit; cursor: pointer; border: 1px solid #334155; background: #111827; color: #e5e7eb; padding: .45rem .9rem; border-radius: 999px; }
+    body.light #tema-toggle { background: #ffffff; color: #0f172a; border-color: #cbd5e1; }
   </style>
 </head>
 <body>
+  <button type="button" id="tema-toggle">Tema terang</button>
   <header>
     <p class="kicker">Ruang Baca dikz007</p>
     <h1>Jurnal, Misteri &amp; Berita</h1>
@@ -100,6 +112,24 @@
         });
       });
     });
+  </script>
+
+  <script>
+    (function () {
+      var tombolTema = document.getElementById('tema-toggle');
+      function terapkan(tema) {
+        document.body.classList.toggle('light', tema === 'terang');
+        tombolTema.textContent = tema === 'terang' ? 'Tema gelap' : 'Tema terang';
+        try { localStorage.setItem('dikz007-tema', tema); } catch (e) {}
+      }
+      var tersimpan = null;
+      try { tersimpan = localStorage.getItem('dikz007-tema'); } catch (e) {}
+      if (!tersimpan && window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) tersimpan = 'terang';
+      terapkan(tersimpan === 'terang' ? 'terang' : 'gelap');
+      tombolTema.addEventListener('click', function () {
+        terapkan(document.body.classList.contains('light') ? 'gelap' : 'terang');
+      });
+    })();
   </script>
 </body>
 </html>
