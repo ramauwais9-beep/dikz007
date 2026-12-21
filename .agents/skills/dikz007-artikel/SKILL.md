@@ -1,0 +1,17 @@
+---
+name: dikz007-artikel
+description: Menambah atau memperbarui artikel berita dikz007 mengikuti pola situs, termasuk kartu beranda, SEO, share-preview, sitemap, dan RSS.
+triggers:
+  - artikel
+  - dikz007
+  - berita
+---
+
+# Artikel dikz007
+
+1. Buat halaman artikel sendiri dari pola artikel yang sudah ada (judul, foto dengan keterangan dan kredit, isi, sumber, kotak bagikan, tautan Baca juga, kembali ke beranda).
+2. Tambahkan kartu di paling atas beranda: thumbnail, judul, ringkasan, kategori Inggris, "Diperbarui: <tanggal, waktu WIB>".
+3. SEO per artikel: meta description unik, canonical extensionless, NewsArticle JSON-LD, og:image 1200x630 di bawah ~300 KB, og:url extensionless.
+4. Perbarui sitemap.xml (URL extensionless + lastmod) dan feed.xml (artikel terbaru dulu).
+5. Verifikasi: semua link internal extensionless, XML valid, tidak ada isi artikel lama yang berubah.
+6. Laporkan file yang dibuat/diubah dan cara verifikasinya. Jangan merge tanpa persetujuan pemilik.
