@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Berlangganan RSS — dikz007</title>
+<meta name="description" content="Cara berlangganan artikel terbaru dikz007 lewat RSS.">
+<link rel="alternate" type="application/rss+xml" title="dikz007 RSS" href="https://dikz007.abc.sd/feed.xml">
+<style>
+@font-face{font-family:'Inter';font-weight:400;src:url('assets/fonts/inter-latin-400-normal.woff2') format('woff2')}
+@font-face{font-family:'Inter';font-weight:700;src:url('assets/fonts/inter-latin-700-normal.woff2') format('woff2')}
+body{font-family:'Inter',system-ui,sans-serif;background:#0b1020;color:#e5e7eb;line-height:1.65;margin:0}
+body.light{background:#f8fafc;color:#0f172a}
+.wrap{max-width:760px;margin:0 auto;padding:2.5rem 1rem 3rem}
+h1{font-size:clamp(1.6rem,5vw,2.4rem)} a{color:#38bdf8}
+.card{background:#111827;border:1px solid #1f2937;border-radius:14px;padding:1.25rem;margin-top:1.5rem}
+body.light .card{background:#fff;border-color:#e2e8f0}
+.url{display:block;padding:.7rem .85rem;background:#0b1020;border:1px solid #334155;border-radius:10px;overflow-wrap:anywhere}
+body.light .url{background:#f1f5f9}
+button{margin-top:.8rem;padding:.55rem 1rem;border-radius:999px;border:1px solid #38bdf8;background:transparent;color:#38bdf8;cursor:pointer;font:inherit}
+#tema-toggle{position:fixed;top:1rem;right:1rem;font-size:1.2rem;border:none;background:none;cursor:pointer}
+</style>
+</head>
+<body>
+<button id="tema-toggle" aria-label="Ganti tema">☀</button>
+<div class="wrap">
+<p><a href="https://dikz007.abc.sd/">← Kembali ke beranda</a></p>
+<h1>Berlangganan RSS dikz007</h1>
+<p>RSS membuat artikel terbaru dikz007 otomatis masuk ke aplikasi pembaca berita kamu, tanpa perlu membuka situs ini setiap hari.</p>
+<div class="card">
+<h2>Cara berlangganan</h2>
+<p>Salin alamat feed ini, lalu tempelkan ke aplikasi pembaca berita seperti Feedly atau Inoreader:</p>
+<code class="url" id="feed-url">https://dikz007.abc.sd/feed.xml</code>
+<button id="salin">Salin alamat feed</button>
+<p id="status"></p>
+</div>
+<div class="card">
+<h2>Artikel terbaru</h2>
+<ul>
+<li><a href="https://dikz007.abc.sd/ruu-pertahanan-as-kandas-di-senat">65 Tahun Selalu Lolos, Kali Ini RUU Pertahanan AS Kandas di Senat</a></li>
+<li><a href="https://dikz007.abc.sd/kongres-as-membalikkan-veto-trump-soal-file-epstein">Kongres AS Membalikkan Veto Trump soal File Epstein</a></li>
+<li><a href="https://dikz007.abc.sd/rusia-atau-arab-saudi">Rusia atau Arab Saudi, siapa lebih kaya sumber daya alamnya?</a></li>
+</ul>
+</div>
+</div>
+<script>
+var t=document.getElementById('tema-toggle');
+function terapkan(tema){document.body.classList.toggle('light',tema==='terang');t.textContent=tema==='terang'?'\u263E':'\u2600';try{localStorage.setItem('dikz007-tema',tema)}catch(e){}}
+var s=null;try{s=localStorage.getItem('dikz007-tema')}catch(e){}
+if(!s&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches)s='terang';
+terapkan(s==='terang'?'terang':'gelap');
+t.addEventListener('click',function(){terapkan(document.body.classList.contains('light')?'gelap':'terang')});
+document.getElementById('salin').addEventListener('click',function(){
+  var url=document.getElementById('feed-url').textContent;
+  if(navigator.clipboard){navigator.clipboard.writeText(url).then(function(){document.getElementById('status').textContent='Alamat feed tersalin.'})}
+});
+</script>
+</body>
+</html>
