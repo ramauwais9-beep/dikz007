@@ -12,6 +12,6 @@ triggers:
 1. Buat halaman artikel sendiri dari pola artikel yang sudah ada (judul, foto dengan keterangan dan kredit, isi, sumber, kotak bagikan, tautan Baca juga, kembali ke beranda).
 2. Tambahkan kartu di paling atas beranda: thumbnail, judul, ringkasan, kategori Inggris, "Diperbarui: <tanggal, waktu WIB>".
 3. SEO per artikel: meta description unik, canonical extensionless, NewsArticle JSON-LD, og:image 1200x630 di bawah ~300 KB, og:url extensionless.
-4. Perbarui sitemap.xml (URL extensionless + lastmod) dan feed.xml (artikel terbaru dulu).
+4. Perbarui sitemap.xml (URL extensionless + lastmod), feed.xml (artikel terbaru dulu), dan daftar artikel di rss.html (artikel terbaru dulu, link extensionless).
 5. Verifikasi: semua link internal extensionless, XML valid, tidak ada isi artikel lama yang berubah.
-6. Laporkan file yang dibuat/diubah dan cara verifikasinya. Jangan merge tanpa persetujuan pemilik.
+6. Laporkan file yang dibuat/diubah dan cara verifikasinya, sertakan isi lengkap file yang dibuat/diubah di laporan akhir. Jangan merge tanpa persetujuan pemilik.
