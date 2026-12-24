@@ -1,6 +1,6 @@
 # dikz007
 
-Situs statis GitHub Pages (domain dikz007.abc.sd) berisi makalah/jurnal, misteri, dan berita. Bahasa Indonesia, kategori artikel berbahasa Inggris (mis. Politics, Economy).
+Situs statis GitHub Pages (domain dikz007.abc.sd) berisi makalah/jurnal dan berita, terutama politik pilihan. Bahasa Indonesia, kategori artikel berbahasa Inggris (mis. Politics, Economy).
 
 Aturan tetap:
 - Artikel baru: halaman HTML sendiri, kartu beranda paling atas dengan thumbnail, ringkasan, label kategori Inggris, baris "Diperbarui: <tanggal, waktu WIB>".

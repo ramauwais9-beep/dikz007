@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Ruang baca dikz007 berisi makalah, jurnal, misteri, dan berita pilihan berbahasa Indonesia yang dibaca dari sumber resmi.">
+  <meta name="description" content="Ruang baca dikz007 untuk makalah dan jurnal berbasis bukti, serta berita politik pilihan dari sumber resmi dan laporan tepercaya.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="dikz007">
-  <meta property="og:title" content="dikz007 — Jurnal, Misteri &amp; Berita">
-  <meta property="og:description" content="Ruang baca makalah dan jurnal, misteri yang belum terpecahkan, dan berita pilihan.">
+  <meta property="og:title" content="dikz007 — Jurnal &amp; Berita">
+  <meta property="og:description" content="Ruang baca dikz007 untuk makalah dan jurnal berbasis bukti, serta berita politik pilihan dari sumber resmi dan laporan tepercaya.">
   <meta property="og:url" content="https://dikz007.abc.sd/">
   <meta property="og:image" content="https://dikz007.abc.sd/assets/images/madeleine-dean-og.jpg">
   <meta property="og:image:secure_url" content="https://dikz007.abc.sd/assets/images/madeleine-dean-og.jpg">
@@ -18,7 +18,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://dikz007.abc.sd/assets/images/madeleine-dean-og.jpg">
   <meta name="twitter:image:alt" content="Potret resmi Rep. Madeleine Dean">
-  <title>dikz007 — Jurnal, Misteri &amp; Berita</title>
+  <title>dikz007 — Jurnal &amp; Berita</title>
   <link rel="canonical" href="https://dikz007.abc.sd/">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "dikz007", "url": "https://dikz007.abc.sd/", "inLanguage": "id"}</script>
   <style>
@@ -41,10 +41,10 @@
     article { background: #111827; border: 1px solid #1f2937; border-radius: 14px; padding: 1.25rem; }
     .tag { display: inline-block; font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; padding: .2rem .6rem; border-radius: 999px; margin-bottom: .6rem; }
     .jurnal { background: #164e63; color: #a5f3fc; }
-    .misteri { background: #4a044e; color: #f5d0fe; }
     .berita { background: #713f12; color: #fde68a; }
     article h3 { font-size: 1.12rem; line-height: 1.4; margin-bottom: .5rem; }
     article p { color: #cbd5e1; font-size: .95rem; }
+    .empty-state { color: #cbd5e1; background: #111827; border: 1px solid #1f2937; border-radius: 14px; padding: 1rem; }
     article video { width: 100%; max-width: 360px; aspect-ratio: 9/16; display: block; margin: 1rem auto; border-radius: 12px; background: #000; }
     details { margin-top: .75rem; }
     summary { cursor: pointer; color: #38bdf8; font-weight: 700; font-size: .9rem; }
@@ -60,6 +60,7 @@
     body.light nav { background: rgba(248,250,252,.92); }
     body.light nav button { background: #ffffff; color: #0f172a; border-color: #cbd5e1; }
     body.light article { background: #ffffff; border-color: #e2e8f0; }
+    body.light .empty-state { background: #ffffff; border-color: #e2e8f0; color: #334155; }
     body.light article p { color: #334155; }
     body.light footer { color: #64748b; border-top-color: #e2e8f0; }
     #tema-toggle { position: fixed; top: .75rem; right: .75rem; z-index: 10; font: inherit; cursor: pointer; border: 1px solid #334155; background: #111827; color: #e5e7eb; padding: .45rem .9rem; border-radius: 999px; }
@@ -71,18 +72,19 @@
   <button type="button" id="tema-toggle" aria-label="Ganti tema" style="font-size:1.15rem;line-height:1;padding:.5rem .8rem">☀</button>
   <header>
     <p class="kicker">Ruang Baca dikz007</p>
-    <h1>Jurnal, Misteri &amp; Berita</h1>
-    <p>Makalah dan jurnal untuk yang suka bukti, misteri untuk yang suka bertanya, dan berita pilihan untuk tetap tahu apa yang sedang terjadi.</p>
+    <h1>Jurnal &amp; Berita</h1>
+    <p>Makalah dan jurnal untuk yang suka bukti, dan berita politik pilihan untuk tetap tahu apa yang sedang terjadi.</p>
   </header>
 
   <nav aria-label="Filter kategori">
     <button type="button" data-filter="semua" aria-pressed="true">Semua</button>
+    <button type="button" data-filter="jurnal" aria-pressed="false">Jurnal</button>
     <button type="button" data-filter="berita" aria-pressed="false">Berita</button>
   </nav>
 
   <main>
 
-    <section id="berita">
+    <section id="berita" data-kategori="berita">
       <h2>Berita</h2>
       <p class="lead">Berita pilihan dibaca dari sumber resminya, bukan dari potongan layar. Cek tanggal, penulis, dan apakah media lain melaporkan hal yang sama.</p>
       <div class="grid">
@@ -136,21 +138,31 @@
         </article>
       </div>
     </section>
+
+    <section id="jurnal" data-kategori="jurnal">
+      <h2>Jurnal</h2>
+      <p class="lead">Makalah dan jurnal pilihan akan dirangkum dengan bahasa sederhana dan tetap dekat ke sumbernya.</p>
+      <p class="empty-state">Belum ada artikel jurnal. Bagian ini disiapkan untuk makalah/jurnal pilihan saat sudah tersedia.</p>
+    </section>
   </main>
 
   <footer>
-    <p>&copy; 2026 dikz007 — Jurnal, Misteri &amp; Berita. Dibaca pelan-pelan, disimpulkan hati-hati.</p>
+    <p>&copy; 2026 dikz007 — Jurnal &amp; Berita. Dibaca pelan-pelan, disimpulkan hati-hati.</p>
    · <a href="https://dikz007.abc.sd/rss" style="color:inherit;text-decoration:none;opacity:.75" title="Berlangganan RSS dikz007">RSS</a>
   </footer>
 
   <script>
     const tombol = document.querySelectorAll('nav button');
     const kartu = document.querySelectorAll('article[data-kategori]');
+    const bagian = document.querySelectorAll('main section[data-kategori]');
     tombol.forEach(function (b) {
       b.addEventListener('click', function () {
         tombol.forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
         b.setAttribute('aria-pressed', 'true');
         const f = b.dataset.filter;
+        bagian.forEach(function (s) {
+          s.style.display = (f === 'semua' || s.dataset.kategori === f) ? '' : 'none';
+        });
         kartu.forEach(function (k) {
           k.style.display = (f === 'semua' || k.dataset.kategori === f) ? '' : 'none';
         });

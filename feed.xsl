@@ -96,7 +96,7 @@
           </section>
 
           <footer>
-            <p>&#169; 2026 dikz007 — Jurnal, Misteri &amp; Berita. <a href="{$feed/link}">Kembali ke beranda</a></p>
+            <p>&#169; 2026 dikz007 — Jurnal &amp; Berita. <a href="{$feed/link}">Kembali ke beranda</a></p>
             <xsl:if test="$feed/lastBuildDate != ''">
               <p>Feed terakhir diperbarui:
                 <xsl:call-template name="tanggal"><xsl:with-param name="d" select="$feed/lastBuildDate"/></xsl:call-template>
