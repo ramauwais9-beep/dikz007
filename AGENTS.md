@@ -13,3 +13,4 @@ Aturan tetap:
 - Laporan akhir tugas wajib menyertakan isi lengkap setiap file yang dibuat/diubah, karena pengambilan file dari sandbox bisa kosong.
 - Jangan menyentuh kredensial, login, atau kunci apa pun.
 - Klaim artikel harus dicek ke sumber yang dikutip sebelum terbit.
+- Setiap artikel wajib memakai visual khas yang relevan; sebelum terbit periksa thumbnail artikel terbaru di beranda agar tidak mengulang gambar generik yang sama antarartikel terkait. Utamakan wajah/potret tokoh utama bila relevan dan lisensinya aman, atau lokasi spesifik/dokumen/benda/adegan peristiwa/peta/visual data yang terkait cerita. Verifikasi hak pakai dan tulis kredit akurat; versi pratinjau OG tepat 1200x630 dan di bawah ~300 KB.
