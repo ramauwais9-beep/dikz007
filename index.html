@@ -44,7 +44,6 @@
     .berita { background: #713f12; color: #fde68a; }
     article h3 { font-size: 1.12rem; line-height: 1.4; margin-bottom: .5rem; }
     article p { color: #cbd5e1; font-size: .95rem; }
-    .empty-state { color: #cbd5e1; background: #111827; border: 1px solid #1f2937; border-radius: 14px; padding: 1rem; }
     article video { width: 100%; max-width: 360px; aspect-ratio: 9/16; display: block; margin: 1rem auto; border-radius: 12px; background: #000; }
     details { margin-top: .75rem; }
     summary { cursor: pointer; color: #38bdf8; font-weight: 700; font-size: .9rem; }
@@ -60,7 +59,6 @@
     body.light nav { background: rgba(248,250,252,.92); }
     body.light nav button { background: #ffffff; color: #0f172a; border-color: #cbd5e1; }
     body.light article { background: #ffffff; border-color: #e2e8f0; }
-    body.light .empty-state { background: #ffffff; border-color: #e2e8f0; color: #334155; }
     body.light article p { color: #334155; }
     body.light footer { color: #64748b; border-top-color: #e2e8f0; }
     #tema-toggle { position: fixed; top: .75rem; right: .75rem; z-index: 10; font: inherit; cursor: pointer; border: 1px solid #334155; background: #111827; color: #e5e7eb; padding: .45rem .9rem; border-radius: 999px; }
@@ -142,7 +140,16 @@
     <section id="jurnal" data-kategori="jurnal">
       <h2>Jurnal</h2>
       <p class="lead">Makalah dan jurnal pilihan akan dirangkum dengan bahasa sederhana dan tetap dekat ke sumbernya.</p>
-      <p class="empty-state">Belum ada artikel jurnal. Bagian ini disiapkan untuk makalah/jurnal pilihan saat sudah tersedia.</p>
+      <div class="grid">
+        <article data-kategori="jurnal">
+          <span class="tag jurnal">Journal</span>
+          <a href="agen-ai-mengubah-cara-ilmuwan-bekerja"><img src="assets/images/agen-ai-ilmuwan.jpg" alt="Ilustrasi data 1,4 juta preprint dan lebih dari 500 ribu peer review yang dianalisis dalam studi agen AI." style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;display:block;margin-bottom:.75rem"></a>
+          <h3><a href="agen-ai-mengubah-cara-ilmuwan-bekerja" style="color:inherit;text-decoration:none">Agen AI Mulai Mengubah Cara Ilmuwan Bekerja, Bukan Sekadar Menulis</a></h3>
+          <p style="color:#94a3b8;font-size:.82rem;margin-bottom:.4rem">Diperbarui: 24 Desember 2026, 20.53 WIB</p>
+          <p>Sebuah studi atas 1,4 juta preprint dan lebih dari setengah juta peer review menemukan tanda bahwa agen AI mulai memengaruhi metode statistik yang dipilih ilmuwan, sekaligus metode yang mereka rekomendasikan kepada peneliti lain. Sebagian perubahan memperkuat ketelitian, tetapi klaim preregistrasi yang melonjak justru makin sering tidak dapat diperiksa publik.</p>
+          <p style="margin-top:.75rem"><a href="agen-ai-mengubah-cara-ilmuwan-bekerja" style="color:#38bdf8;font-weight:700;text-decoration:none">Baca selengkapnya &rarr;</a></p>
+        </article>
+      </div>
     </section>
   </main>
 
