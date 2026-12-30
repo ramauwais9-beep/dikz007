@@ -43,7 +43,11 @@
     .sumber { margin-top: 1rem; font-size: .9rem; }
     .sumber a { color: #38bdf8; }
     footer { text-align: center; padding: 2rem 1rem; color: #64748b; font-size: .9rem; border-top: 1px solid #1f2937; }
-    @media (max-width: 600px) { header { padding-top: 2.5rem; } }
+    @media (max-width: 600px) {
+      header { padding-top: 2.5rem; }
+      /* Keep each thumbnail’s full original composition on narrow screens. */
+      .grid img { width: 100%; height: auto !important; aspect-ratio: auto !important; object-fit: contain !important; }
+    }
 
     body.light { background: #f8fafc; color: #0f172a; }
     body.light header { background: radial-gradient(ellipse at top, #e0f2fe, #f8fafc 70%); }
