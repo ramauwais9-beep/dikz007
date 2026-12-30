@@ -63,19 +63,26 @@
     body.light footer { color: #64748b; border-top-color: #e2e8f0; }
     #tema-toggle { position: fixed; top: .75rem; right: .75rem; z-index: 10; font: inherit; cursor: pointer; border: 1px solid #334155; background: #111827; color: #e5e7eb; padding: .45rem .9rem; border-radius: 999px; }
     body.light #tema-toggle { background: #ffffff; color: #0f172a; border-color: #cbd5e1; }
+
+    .skip-link { position:absolute; left:.75rem; top:.75rem; z-index:100; transform:translateY(-180%); background:#fff; color:#0f172a; padding:.6rem .9rem; border-radius:.4rem; font-weight:700; }
+    .skip-link:focus { transform:translateY(0); }
+    a:focus-visible, button:focus-visible, summary:focus-visible { outline:3px solid #38bdf8; outline-offset:3px; }
+    body.light a:focus-visible, body.light button:focus-visible, body.light summary:focus-visible { outline-color:#0369a1; }
   </style>
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Lewati ke konten utama</a>
   <button type="button" id="tema-toggle" aria-label="Ganti tema" style="font-size:1.15rem;line-height:1;padding:.5rem .8rem">☀</button>
-  <main style="max-width:760px">
+  <main id="main-content" style="max-width:760px">
     <p style="margin:1.5rem 0"><a href="index.html" style="color:#38bdf8;font-weight:700;text-decoration:none">&larr; Kembali ke beranda</a></p>
         <article data-kategori="berita">
           <span class="tag berita">Politics</span>
           <h1 style="font-size:clamp(1.6rem,5vw,2.4rem);line-height:1.3;margin-bottom:.75rem">Kongres AS Membalikkan Veto Trump soal File Epstein</h1>
+          <p class="byline" style="color:#94a3b8;font-size:.85rem;margin:.1rem 0 .25rem">Oleh: Redaksi dikz007</p>
           <p style="color:#94a3b8;font-size:.85rem;margin-bottom:.75rem">Diperbarui: 24 Desember 2026, 09.56 WIB</p>
           <p>Trump memveto undang-undang transparansi file Epstein. Sehari kemudian Kongres membalikkannya dengan suara nyaris bulat, termasuk dari partai Trump sendiri.</p>
           <figure style="margin:1rem 0">
-            <img src="assets/images/massie-khanna.jpg" alt="Kolase potret resmi Thomas Massie dan Ro Khanna" style="width:100%;border-radius:12px;display:block">
+            <img src="assets/images/massie-khanna.jpg" alt="Kolase potret resmi Thomas Massie dan Ro Khanna" style="width:100%;border-radius:12px;display:block" width="1600" height="840" decoding="async">
             <figcaption style="color:#94a3b8;font-size:.85rem;margin-top:.5rem">Kolase potret resmi Rep. Thomas Massie (kiri) dan Rep. Ro Khanna (kanan), dua pengusul utama upaya transparansi file Epstein. Foto kiri: U.S. Congress, domain publik; foto kanan: U.S. Congress/Eric Connolly, domain publik.</figcaption>
           </figure>
 
