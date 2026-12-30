@@ -64,18 +64,25 @@
     body.light footer { color: #64748b; border-top-color: #e2e8f0; }
     #tema-toggle { position: fixed; top: .75rem; right: .75rem; z-index: 10; font: inherit; cursor: pointer; border: 1px solid #334155; background: #111827; color: #e5e7eb; padding: .45rem .9rem; border-radius: 999px; }
     body.light #tema-toggle { background: #ffffff; color: #0f172a; border-color: #cbd5e1; }
+
+    .skip-link { position:absolute; left:.75rem; top:.75rem; z-index:100; transform:translateY(-180%); background:#fff; color:#0f172a; padding:.6rem .9rem; border-radius:.4rem; font-weight:700; }
+    .skip-link:focus { transform:translateY(0); }
+    a:focus-visible, button:focus-visible, summary:focus-visible { outline:3px solid #38bdf8; outline-offset:3px; }
+    body.light a:focus-visible, body.light button:focus-visible, body.light summary:focus-visible { outline-color:#0369a1; }
   </style>
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Lewati ke konten utama</a>
   <button type="button" id="tema-toggle" aria-label="Ganti tema" style="font-size:1.15rem;line-height:1;padding:.5rem .8rem">☀</button>
-  <main style="max-width:760px">
+  <main id="main-content" style="max-width:760px">
     <p style="margin:1.5rem 0"><a href="/" style="color:#38bdf8;font-weight:700;text-decoration:none">&larr; Kembali ke beranda</a></p>
         <article data-kategori="berita">
           <span class="tag berita">Technology</span>
           <h1 style="font-size:clamp(1.6rem,5vw,2.4rem);line-height:1.3;margin-bottom:.75rem">Agen AI Pribadi Kini Hidup di Telegram: Fabrika Gratis, Penggunanya Sudah 60 Ribu, tapi Hampir Belum Dibahas di Indonesia</h1>
+          <p class="byline" style="color:#94a3b8;font-size:.85rem;margin:.1rem 0 .25rem">Oleh: Redaksi dikz007</p>
           <p style="color:#94a3b8;font-size:.85rem;margin-bottom:.75rem">Diperbarui: 30 Desember 2026, 19.58 WIB</p>
           <figure style="margin:1rem 0">
-            <img src="assets/images/fabrika-ai-agen-telegram-gratis.jpg" alt="Ilustrasi 100+ plugin Fabrika, termasuk Google Drive, Gmail, GitHub, dan Telegram channels" style="width:100%;border-radius:12px;display:block">
+            <img src="assets/images/fabrika-ai-agen-telegram-gratis.jpg" alt="Ilustrasi 100+ plugin Fabrika, termasuk Google Drive, Gmail, GitHub, dan Telegram channels" style="width:100%;border-radius:12px;display:block" width="2048" height="1152" decoding="async">
             <figcaption style="color:#94a3b8;font-size:.85rem;margin-top:.5rem">Ilustrasi 100+ plugin yang ditonjolkan Fabrika, termasuk Google Drive, Gmail, GitHub, dan Telegram channels.</figcaption>
           </figure>
           <p>Agen AI sekarang tidak harus berupa aplikasi baru. Fabrika AI hidup sebagai bot Telegram: pengguna membuat agennya lewat bot @fabrika, memberi nama, lalu mendapat bot Telegram sendiri yang bisa diperintah dengan bahasa biasa, seperti mengobrol dengan asisten.</p>
