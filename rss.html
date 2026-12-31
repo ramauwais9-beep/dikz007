@@ -7,19 +7,100 @@
 <meta name="description" content="Cara berlangganan artikel terbaru dikz007 lewat RSS.">
 <link rel="alternate" type="application/rss+xml" title="dikz007 RSS" href="https://dikz007.abc.sd/feed.xml">
 <style>
-@font-face{font-family:'Inter';font-weight:400;src:url('assets/fonts/inter-latin-400-normal.woff2') format('woff2')}
-@font-face{font-family:'Inter';font-weight:700;src:url('assets/fonts/inter-latin-700-normal.woff2') format('woff2')}
-body{font-family:'Inter',system-ui,sans-serif;background:#0b1020;color:#e5e7eb;line-height:1.65;margin:0}
-body.light{background:#f8fafc;color:#0f172a}
-.wrap{max-width:760px;margin:0 auto;padding:2.5rem 1rem 3rem}
-h1{font-size:clamp(1.6rem,5vw,2.4rem)} a{color:#38bdf8}
-.card{background:#111827;border:1px solid #1f2937;border-radius:14px;padding:1.25rem;margin-top:1.5rem}
-body.light .card{background:#fff;border-color:#e2e8f0}
-.url{display:block;padding:.7rem .85rem;background:#0b1020;border:1px solid #334155;border-radius:10px;overflow-wrap:anywhere}
-body.light .url{background:#f1f5f9}
-button{margin-top:.8rem;padding:.55rem 1rem;border-radius:999px;border:1px solid #38bdf8;background:transparent;color:#38bdf8;cursor:pointer;font:inherit}
-#tema-toggle{position:fixed;top:1rem;right:1rem;font-size:1.2rem;border:none;background:none;cursor:pointer}
-</style>
+    @font-face{font-family:'Inter';font-weight:400;src:url('assets/fonts/inter-latin-400-normal.woff2') format('woff2')}
+    @font-face{font-family:'Inter';font-weight:700;src:url('assets/fonts/inter-latin-700-normal.woff2') format('woff2')}
+    * { box-sizing: border-box; }
+    :root { color-scheme: dark; }
+    body {
+      --paper: #111110;
+      --ink: #f5f2ea;
+      --muted: #aaa79f;
+      --hairline: #333330;
+      --soft: #222220;
+      --accent-orange: #fa9000;
+      --accent-red: #ff5a5a;
+      margin: 0;
+      border-top: 4px solid var(--accent-orange);
+      background: var(--paper);
+      color: var(--ink);
+      font-family: 'Inter', system-ui, sans-serif;
+      line-height: 1.65;
+    }
+    body.light {
+      --paper: #ffffff;
+      --ink: #000000;
+      --muted: #595959;
+      --hairline: #d8d8d8;
+      --soft: #f0f0f0;
+      --accent-red: #c31833;
+      color-scheme: light;
+    }
+    .wrap { max-width: 760px; margin: 0 auto; padding: 3.5rem 1rem 4rem; }
+    h1 {
+      margin: 1.25rem 0 .75rem;
+      font-size: clamp(2.5rem, 8vw, 4.6rem);
+      letter-spacing: -.06em;
+      line-height: 1;
+    }
+    h2 {
+      position: relative;
+      margin-top: 0;
+      padding-left: .9rem;
+      font-size: 1.5rem;
+    }
+    h2::before {
+      position: absolute;
+      top: .15em;
+      bottom: .15em;
+      left: 0;
+      width: 4px;
+      background: var(--accent-orange);
+      content: "";
+    }
+    a { color: var(--accent-red); text-underline-offset: .18em; }
+    .card {
+      margin-top: 2rem;
+      padding: 1.5rem 0;
+      background: transparent;
+      border: 0;
+      border-top: 1px solid var(--hairline);
+      border-radius: 0;
+    }
+    .url {
+      display: block;
+      margin-top: .75rem;
+      padding: .7rem .85rem;
+      overflow-wrap: anywhere;
+      background: var(--soft);
+      border: 1px solid var(--hairline);
+      border-radius: 4px;
+    }
+    ul { padding-left: 1.3rem; }
+    li { margin: .7rem 0; }
+    button {
+      margin-top: .8rem;
+      padding: .55rem 1rem;
+      border: 1px solid var(--ink);
+      border-radius: 999px;
+      background: var(--ink);
+      color: var(--paper);
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    #tema-toggle {
+      position: fixed;
+      top: 1rem;
+      right: 1rem;
+      margin: 0;
+      padding: .45rem .75rem;
+      border-color: var(--hairline);
+      background: var(--paper);
+      color: var(--ink);
+      font-size: 1.2rem;
+    }
+    a:focus-visible, button:focus-visible { outline: 3px solid var(--accent-orange); outline-offset: 3px; }
+  </style>
 </head>
 <body>
 <button id="tema-toggle" aria-label="Ganti tema">☀</button>
