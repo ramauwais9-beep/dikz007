@@ -27,65 +27,187 @@
     @font-face { font-family: 'Inter'; font-style: normal; font-weight: 400; font-display: swap; src: url('assets/fonts/inter-latin-400-normal.woff2') format('woff2'); }
     @font-face { font-family: 'Inter'; font-style: normal; font-weight: 700; font-display: swap; src: url('assets/fonts/inter-latin-700-normal.woff2') format('woff2'); }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: 'Inter', system-ui, sans-serif; background: #0b1020; color: #e5e7eb; line-height: 1.65; }
-    header { padding: 3.5rem 1rem 2rem; text-align: center; background: radial-gradient(ellipse at top, #1e293b, #0b1020 70%); }
-    .kicker { letter-spacing: .25em; text-transform: uppercase; font-size: .75rem; color: #38bdf8; font-weight: 700; }
-    h1 { font-size: clamp(2rem, 6vw, 3.2rem); margin: .5rem 0; }
-    header p { color: #94a3b8; max-width: 640px; margin: 0 auto; }
-    nav { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: center; padding: 1rem; position: sticky; top: 0; background: rgba(11,16,32,.92); backdrop-filter: blur(6px); }
-    nav button { font: inherit; cursor: pointer; border: 1px solid #334155; background: #111827; color: #e5e7eb; padding: .45rem 1rem; border-radius: 999px; }
-    nav button[aria-pressed="true"] { background: #38bdf8; color: #082f49; border-color: #38bdf8; font-weight: 700; }
-    main { max-width: 1024px; margin: 0 auto; padding: 1rem 1rem 3rem; }
-    section { margin-top: 2.5rem; }
-    h2 { font-size: 1.6rem; margin-bottom: .25rem; }
-    .lead { color: #94a3b8; margin-bottom: 1.25rem; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; }
-    article { background: #111827; border: 1px solid #1f2937; border-radius: 14px; padding: 1.25rem; }
-    .tag { display: inline-block; font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; padding: .2rem .6rem; border-radius: 999px; margin-bottom: .6rem; }
-    .jurnal { background: #164e63; color: #a5f3fc; }
-    .berita { background: #713f12; color: #fde68a; }
-    article h3 { font-size: 1.12rem; line-height: 1.4; margin-bottom: .5rem; }
-    article p { color: #cbd5e1; font-size: .95rem; }
-    article ul { color: #cbd5e1; font-size: .95rem; margin: .75rem 0 0 1.25rem; }
-    article video { width: 100%; max-width: 360px; aspect-ratio: 9/16; display: block; margin: 1rem auto; border-radius: 12px; background: #000; }
-    details { margin-top: .75rem; }
-    summary { cursor: pointer; color: #38bdf8; font-weight: 700; font-size: .9rem; }
-    details p { margin-top: .5rem; }
-    .sumber { margin-top: 1rem; font-size: .9rem; }
-    .sumber a { color: #38bdf8; }
-    footer { text-align: center; padding: 2rem 1rem; color: #64748b; font-size: .9rem; border-top: 1px solid #1f2937; }
-    @media (max-width: 600px) { header { padding-top: 2.5rem; } }
+    :root { color-scheme: dark; }
+    body {
+      --paper: #111110;
+      --ink: #f5f2ea;
+      --muted: #aaa79f;
+      --hairline: #333330;
+      --soft: #222220;
+      --accent-orange: #fa9000;
+      --accent-red: #ff5a5a;
+      font-family: 'Inter', system-ui, sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    body.light {
+      --paper: #ffffff;
+      --ink: #000000;
+      --muted: #595959;
+      --hairline: #d8d8d8;
+      --soft: #f0f0f0;
+      --accent-red: #c31833;
+      color-scheme: light;
+    }
+    a { color: var(--accent-red); text-underline-offset: .18em; }
+    a:hover { text-decoration-thickness: 2px; }
+    .skip-link {
+      position: absolute;
+      left: .75rem;
+      top: .75rem;
+      z-index: 100;
+      transform: translateY(-180%);
+      background: var(--ink);
+      color: var(--paper);
+      padding: .6rem .9rem;
+      border-radius: .25rem;
+      font-weight: 700;
+    }
+    .skip-link:focus { transform: translateY(0); }
+    a:focus-visible, button:focus-visible, summary:focus-visible {
+      outline: 3px solid var(--accent-orange);
+      outline-offset: 3px;
+    }
+    #tema-toggle {
+      position: fixed;
+      top: .75rem;
+      right: .75rem;
+      z-index: 20;
+      font: inherit;
+      cursor: pointer;
+      border: 1px solid var(--hairline);
+      background: var(--paper);
+      color: var(--ink);
+      padding: .5rem .8rem;
+      border-radius: 999px;
+    }
 
-    body.light { background: #f8fafc; color: #0f172a; }
-    body.light header { background: radial-gradient(ellipse at top, #e0f2fe, #f8fafc 70%); }
-    body.light header p, body.light .lead { color: #475569; }
-    body.light nav { background: rgba(248,250,252,.92); }
-    body.light nav button { background: #ffffff; color: #0f172a; border-color: #cbd5e1; }
-    body.light article { background: #ffffff; border-color: #e2e8f0; }
-    body.light article p, body.light article ul { color: #334155; }
-    body.light footer { color: #64748b; border-top-color: #e2e8f0; }
-    #tema-toggle { position: fixed; top: .75rem; right: .75rem; z-index: 10; font: inherit; cursor: pointer; border: 1px solid #334155; background: #111827; color: #e5e7eb; padding: .45rem .9rem; border-radius: 999px; }
-    body.light #tema-toggle { background: #ffffff; color: #0f172a; border-color: #cbd5e1; }
-
-    .skip-link { position:absolute; left:.75rem; top:.75rem; z-index:100; transform:translateY(-180%); background:#fff; color:#0f172a; padding:.6rem .9rem; border-radius:.4rem; font-weight:700; }
-    .skip-link:focus { transform:translateY(0); }
-    a:focus-visible, button:focus-visible, summary:focus-visible { outline:3px solid #38bdf8; outline-offset:3px; }
-    body.light a:focus-visible, body.light button:focus-visible, body.light summary:focus-visible { outline-color:#0369a1; }
+    main { max-width: 760px; margin: 0 auto; padding: 1rem 1rem 4rem; }
+    main > p:first-child {
+      margin: 1.5rem 0 !important;
+      padding-bottom: 1rem;
+      border-bottom: 4px solid var(--accent-orange);
+    }
+    main > p:first-child::before {
+      display: block;
+      margin-bottom: .65rem;
+      content: "dikz007";
+      font-size: clamp(2.4rem, 8vw, 4.25rem);
+      font-weight: 700;
+      letter-spacing: -.065em;
+      line-height: 1;
+    }
+    main > p:first-child a { color: var(--accent-red) !important; font-weight: 700; text-decoration: none; }
+    article { padding: 1rem 0 0; background: transparent; border: 0; }
+    .tag {
+      display: inline-block;
+      margin-bottom: .65rem;
+      padding: 0;
+      background: transparent;
+      color: var(--accent-red);
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+    .jurnal, .berita { background: transparent; color: var(--accent-red); }
+    article h1 {
+      margin-bottom: .8rem !important;
+      font-size: clamp(2rem, 6vw, 3.35rem) !important;
+      font-weight: 700;
+      letter-spacing: -.045em;
+      line-height: 1.08 !important;
+    }
+    article h2 {
+      position: relative;
+      margin: 1.6rem 0 .65rem !important;
+      padding-left: .9rem;
+      font-size: 1.35rem !important;
+      line-height: 1.25;
+    }
+    article h2::before {
+      position: absolute;
+      top: .15em;
+      bottom: .15em;
+      left: 0;
+      width: 4px;
+      background: var(--accent-orange);
+      content: "";
+    }
+    article p, article li { color: inherit; }
+    article p { margin-bottom: 1rem; }
+    article ul, article ol { margin: .75rem 0 1rem 1.35rem; }
+    article .byline,
+    article p[style*="font-size:.85rem"],
+    article figcaption,
+    #share-status { color: inherit !important; opacity: .62; }
+    article figure { margin: 1.25rem 0 !important; }
+    article img {
+      display: block;
+      width: 100% !important;
+      height: auto !important;
+      max-width: 100%;
+      border-radius: 11px !important;
+    }
+    article figcaption { margin-top: .5rem; font-size: .82rem; }
+    article a, main > p a { color: var(--accent-red); }
+    article video {
+      display: block;
+      width: 100%;
+      max-width: 360px;
+      height: auto;
+      margin: 1rem auto;
+      border-radius: 11px;
+      background: #000;
+    }
+    main > section[aria-label="Bagikan artikel"] {
+      margin-top: 1.75rem !important;
+      padding: 1.25rem !important;
+      background: transparent !important;
+      border: 1px solid var(--hairline) !important;
+      border-radius: 4px !important;
+    }
+    main > section[aria-label="Bagikan artikel"] h2 { margin: 0 0 .75rem !important; font-size: 1.05rem !important; }
+    #share-copy {
+      border-color: var(--hairline) !important;
+      background: transparent !important;
+      color: var(--ink) !important;
+    }
+    #share-native {
+      border-color: #000 !important;
+      background: #000 !important;
+      color: #fff !important;
+    }
+    footer {
+      padding: 2rem max(1rem, calc((100vw - 760px) / 2));
+      border-top: 1px solid var(--hairline);
+      color: var(--muted);
+      font-size: .85rem;
+      text-align: left;
+    }
+    @media (max-width: 600px) {
+      main { padding-top: .25rem; }
+      main > p:first-child { padding-right: 3.5rem; }
+      article h1 { font-size: clamp(1.9rem, 10.5vw, 2.75rem) !important; }
+      article img { width: 100% !important; height: auto !important; max-width: 100%; object-fit: contain; }
+    }
   </style>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Lewati ke konten utama</a>
   <button type="button" id="tema-toggle" aria-label="Ganti tema" style="font-size:1.15rem;line-height:1;padding:.5rem .8rem">☀</button>
   <main id="main-content" style="max-width:760px">
-    <p style="margin:1.5rem 0"><a href="/" style="color:#38bdf8;font-weight:700;text-decoration:none">&larr; Kembali ke beranda</a></p>
+    <p style="margin:1.5rem 0"><a href="/" style="color:var(--accent-red);font-weight:700;text-decoration:none">&larr; Kembali ke beranda</a></p>
         <article data-kategori="berita">
           <span class="tag berita">Politics</span>
           <h1 style="font-size:clamp(1.6rem,5vw,2.4rem);line-height:1.3;margin-bottom:.75rem">Laporan 300 Halaman soal Peternakan Epstein Akhirnya Keluar: Sembilan Penyintas, Puluhan Ribu Dokumen, dan Aparat yang Dinilai Gagal Bertindak</h1>
-          <p class="byline" style="color:#94a3b8;font-size:.85rem;margin:.1rem 0 .25rem">Oleh: Redaksi dikz007</p>
-          <p style="color:#94a3b8;font-size:.85rem;margin-bottom:.75rem">Diperbarui: 31 Desember 2026, 14.08 WIB</p>
+          <p class="byline" style="color:inherit;font-size:.85rem;margin:.1rem 0 .25rem;opacity:.68">Oleh: Redaksi dikz007</p>
+          <p style="color:inherit;font-size:.85rem;margin-bottom:.75rem;opacity:.68">Diperbarui: 31 Desember 2026, 14.08 WIB</p>
           <figure style="margin:1rem 0">
             <img src="assets/images/laporan-zorro-ranch-epstein-new-mexico.jpg" alt="Foto udara Zorro Ranch, peternakan Jeffrey Epstein di New Mexico." style="width:100%;height:auto;max-width:100%;border-radius:12px;display:block" width="1600" height="1076" decoding="async">
-            <figcaption style="color:#94a3b8;font-size:.85rem;margin-top:.5rem">Foto udara Zorro Ranch, peternakan Jeffrey Epstein di New Mexico. Foto: barang bukti pengadilan U.S. v. Maxwell, via New Mexico Survivors Truth Commission.</figcaption>
+            <figcaption style="color:inherit;font-size:.85rem;margin-top:.5rem;opacity:.68">Foto udara Zorro Ranch, peternakan Jeffrey Epstein di New Mexico. Foto: barang bukti pengadilan U.S. v. Maxwell, via New Mexico Survivors Truth Commission.</figcaption>
           </figure>
           <p>Panel bipartisan anggota legislatif New Mexico pada Rabu (30/12) merilis laporan akhir penyelidikan aktivitas Jeffrey Epstein di Zorro Ranch, peternakannya yang luas di negara bagian itu. Laporan setebal lebih dari 300 halaman itu disusun Komisi Kebenaran Penyintas New Mexico (New Mexico Survivors Truth Commission), yang dibentuk Februari lalu dan berbulan-bulan menyelidiki dugaan kejahatan di peternakan tersebut serta apakah pejabat publik gagal bertindak atas peringatan pelecehan.</p>
           <p>Rilis ini datang kurang dari dua pekan setelah Kongres AS menyampaikan teguran bipartisan langka kepada Presiden Donald Trump dengan membatalkan vetonya atas Epstein Files Transparency Act II. Undang-undang itu memungkinkan penyintas, jaksa negara bagian, dan anggota Kongres menggugat Departemen Kehakiman AS (DOJ) soal catatan terkait Epstein yang ditahan.</p>
@@ -112,17 +234,17 @@
         </article>
 
     <p style="margin-top:1.5rem">Baca juga: <a href="fabrika-ai-agen-telegram-gratis">Agen AI Pribadi Kini Hidup di Telegram: Fabrika Gratis, Penggunanya Sudah 60 Ribu, tapi Hampir Belum Dibahas di Indonesia</a></p>
-    <section aria-label="Bagikan artikel" style="margin-top:1.5rem;background:#111827;border:1px solid #1f2937;border-radius:14px;padding:1.25rem">
+    <section aria-label="Bagikan artikel" style="margin-top:1.5rem;background:transparent;border:1px solid var(--hairline);border-radius:14px;padding:1.25rem">
       <h2 style="font-size:1.05rem;margin-bottom:.75rem">Bagikan artikel ini</h2>
       <div style="display:flex;flex-wrap:wrap;gap:.5rem">
         <a id="share-wa" target="_blank" rel="noopener" style="background:#25d366;color:#052e16;font-weight:700;text-decoration:none;padding:.5rem 1rem;border-radius:999px">WhatsApp</a>
-        <a id="share-x" target="_blank" rel="noopener" style="background:#000000;color:#ffffff;font-weight:700;text-decoration:none;padding:.5rem 1rem;border-radius:999px;border:1px solid #334155">X</a>
+        <a id="share-x" target="_blank" rel="noopener" style="background:#000000;color:#ffffff;font-weight:700;text-decoration:none;padding:.5rem 1rem;border-radius:999px;border:1px solid var(--hairline)">X</a>
         <a id="share-telegram" target="_blank" rel="noopener" style="background:#229ed9;color:#ffffff;font-weight:700;text-decoration:none;padding:.5rem 1rem;border-radius:999px">Telegram</a>
         <a id="share-fb" target="_blank" rel="noopener" style="background:#1877f2;color:#ffffff;font-weight:700;text-decoration:none;padding:.5rem 1rem;border-radius:999px">Facebook</a>
-        <button type="button" id="share-copy" style="font:inherit;cursor:pointer;background:#1f2937;color:#e5e7eb;font-weight:700;padding:.5rem 1rem;border-radius:999px;border:1px solid #334155">Salin link</button>
-        <button type="button" id="share-native" style="font:inherit;cursor:pointer;background:#38bdf8;color:#082f49;font-weight:700;padding:.5rem 1rem;border-radius:999px;border:1px solid #38bdf8">Bagikan…</button>
+        <button type="button" id="share-copy" style="font:inherit;cursor:pointer;background:var(--hairline);color:var(--ink);font-weight:700;padding:.5rem 1rem;border-radius:999px;border:1px solid var(--hairline)">Salin link</button>
+        <button type="button" id="share-native" style="font:inherit;cursor:pointer;background:var(--accent-red);color:#ffffff;font-weight:700;padding:.5rem 1rem;border-radius:999px;border:1px solid var(--accent-red)">Bagikan…</button>
       </div>
-      <p id="share-status" style="color:#94a3b8;font-size:.85rem;margin-top:.6rem"></p>
+      <p id="share-status" style="color:inherit;font-size:.85rem;margin-top:.6rem;opacity:.68"></p>
     </section>
   <script>
     (function () {
